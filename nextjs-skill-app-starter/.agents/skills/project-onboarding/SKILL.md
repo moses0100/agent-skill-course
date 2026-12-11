@@ -18,18 +18,18 @@ metadata:
 - ห้ามใช้คำสั่ง database destructive ระหว่าง onboarding เช่น `prisma db push`, `migrate deploy`, `migrate dev`
 - ถ้าพูดถึง Docker ต้องตรวจทั้ง `Dockerfile` และ `next.config.ts`
 
-## Setup command baseline
+## First task check list
+
+ก่อนที่จะ setup ให้อ่านไฟล์นี้ เพื่อสร้างฐานข้อมูล ตาราง และข้อมูลเริ่มต้นเสมอ `references/database-setup.md`
+
+เสร็จแล้วให้ตรวจความถูกต้องของโปรเจกต์ด้วยคำสั่งนี้:
 
 ```bash
-npm install
-cp .env.example .env
-npx prisma generate
+npm run lint
 npm run dev
 ```
 
-ห้ามรัน `npx prisma db push` เองระหว่าง onboarding ให้แนะนำผู้ใช้รันเองเมื่อพร้อม
-
-## Project facts
+## Project gotchas
 
 อ่านรายละเอียดเพิ่มที่ `references/project-notes.md`
 
@@ -41,7 +41,7 @@ npm run dev
 
 ## Output format
 
-ถ้าถาม setup ให้ใช้ template ใน `assets/templates/setup-table.md`
+ถ้าถามเกี่ยวกับ setup หรือตั้งค่าโปรเจกต์ ให้ใช้ template ใน `assets/templates/setup-table.md` เท่านั้น
 
 ต้องมีอย่างน้อย:
 
