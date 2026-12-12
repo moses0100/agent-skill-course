@@ -1,24 +1,38 @@
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
-## Getting Started
+## เริ่มต้นใช้งาน
 
-First, run the development server:
+ต้องมี Node.js 22+, npm และ MySQL หรือ MariaDB ที่รันอยู่
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+1. ติดตั้ง dependencies และสร้างไฟล์ `.env`
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+   ```bash
+   npm install
+   cp .env.example .env
+   ```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+2. แก้ค่าใน `.env`
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+   | ตัวแปร | ความหมาย |
+   | --- | --- |
+   | `DATABASE_URL` | การเชื่อมต่อฐานข้อมูล (ค่าตัวอย่างใช้ฐานข้อมูลชื่อ `ecommerce`) |
+   | `BETTER_AUTH_SECRET` | คีย์ลับของ Better Auth ให้สุ่มใหม่ ห้ามใช้ค่าตัวอย่าง |
+   | `BETTER_AUTH_URL` | Base URL ของแอป เช่น `http://localhost:3000` |
+
+3. สร้าง Prisma client และตารางในฐานข้อมูล
+
+   ```bash
+   npx prisma generate
+   npx prisma db push
+   ```
+
+   > `prisma db push` จะปรับโครงสร้างฐานข้อมูลที่ `DATABASE_URL` ชี้อยู่ ตรวจให้แน่ใจก่อนว่าเป็นฐานข้อมูลสำหรับพัฒนา
+
+4. รัน dev server แล้วเปิด [http://localhost:3000](http://localhost:3000)
+
+   ```bash
+   npm run dev
+   ```
 
 ## Learn More
 
