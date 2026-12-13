@@ -5,13 +5,13 @@ import { cn } from "@/lib/utils";
 import Navbar from "@/components/navbar";
 import "../globals.css";
 
-const loraHeading = Lora({subsets:['latin'],variable:'--font-heading'});
+const loraHeading = Lora({subsets:['latin'],variable:'--font-heading',preload:false});
 
-const roboto = Roboto({subsets:['latin'],variable:'--font-sans'});
+const roboto = Roboto({subsets:['latin'],variable:'--font-sans',preload:false});
 
 export const promptFont = Prompt({
   weight: ['400', '500', '700'],
-  subsets: ['thai'],
+  subsets: ['thai', 'latin'],
   display: 'swap'
 });
 

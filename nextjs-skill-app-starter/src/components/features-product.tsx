@@ -14,7 +14,7 @@ const FeaturesProduct = ({ products }: Props) => {
       </h2>
 
       <div className="mt-16 grid grid-cols-1 gap-6 sm:mt-20 sm:grid-cols-2 lg:grid-cols-3">
-        {products.map((product) => (
+        {products.map((product, index) => (
           <div className="rounded-xl border bg-card px-6 py-7" key={product.id}>
 
             <div className="relative mb-5 aspect-4/5 w-full overflow-hidden rounded-xl sm:mb-6">
@@ -25,7 +25,7 @@ const FeaturesProduct = ({ products }: Props) => {
                 height={0}
                 sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                 src={`/product-image/${product.picture}`}
-                loading="eager"
+                loading={index < 3 ? "eager" : "lazy"}
               />
             </div>
 
