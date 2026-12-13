@@ -1,12 +1,12 @@
 # Database Setup
 
-สร้างฐานข้อมูลใหม่ หรือใช้ฐานข้อมูลเดิมในไฟล์ .env.development ถ้ามีอยู่แล้ว และเพิ่มข้อมูลตัวอย่างไปที่ตาราง
+สร้างฐานข้อมูลใหม่ หรือใช้ฐานข้อมูลเดิมในไฟล์ .env ถ้ามีอยู่แล้ว และเพิ่มข้อมูลตัวอย่างไปที่ตาราง
 
 ## Setup Step
 
 ```bash
 npm install
-cp .env.example .env.development
+cp .env.example .env
 npx prisma db push
 npx prisma generate
 ```
