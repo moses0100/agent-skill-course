@@ -18,6 +18,16 @@ metadata:
 - ห้ามใช้คำสั่ง database destructive ระหว่าง onboarding เช่น `npx prisma db push`, `npx prisma migrate deploy`, `npx prisma migrate dev`
 - ถ้าพูดถึง Docker ต้องตรวจทั้ง `Dockerfile` และ `next.config.ts`
 
+## ตรวจโปรเจกต์ก่อนตอบ
+
+รัน script นี้ก่อน โดย path นับจากโฟลเดอร์ของ skill นี้ (script อ่านไฟล์อย่างเดียว ไม่แก้ไขอะไร):
+
+```bash
+bash scripts/check-onboarding.sh <project-dir>
+```
+
+ถ้ารัน script ไม่ได้ ให้ตรวจไฟล์เหล่านี้เอง: `package.json`, `.env.example`, `prisma/schema.prisma`, `Dockerfile`, `next.config.ts`
+
 ## Setup Step
 
 สำหรับ onboarding ทั่วไป ให้แนะนำเฉพาะคำสั่งเหล่านี้ที่ปลอดภัย:
